@@ -1,0 +1,11 @@
+{
+  "family.json": "62f2b517cd58b82fbef75a0c589cf36057a9671dbd943f1b246f6f0d708ab2bb",
+  "T2_clean.fq": "303e457a351c8c3c821d91a9d5376f6ee23a1ea680214fcf1ef2b253937bc2ce",
+  "provenance.json": "38934fefa1f1842a9828b825b387406f714d6d7a43af7f2ea49b15fc5af021ba",
+  "T3_clean.fq": "b1fb84cb800f45337f78659f5a4627fbfcd9972537541b74d3ecb588e64797d5",
+  "E3_clean.fq": "4716c80b2ad0d7376bf51602b58cac5e17ea65a6d4b18e1c01fecdbb7902872e",
+  "reference.json": "4a554a16e6bcdba04a6e161e7f54915c88a8bdb420957f6bd16df4c063104e1c",
+  "E2_clean.fq": "c2157d67ed1e89f9e168b476bbba51f5575074dd2631dc51033b20401aefecdd",
+  "E1_clean.fq": "4f5491781c249c4ad4cf10fdef37b0e240c829a42b9aadfa04eccc8160b9c2bf",
+  "T1_clean.fq": "766b8b3ea2def8773ed2f482a7922b0fbf7a2ab3e3bb66b9e0c3953a8d824031"
+}

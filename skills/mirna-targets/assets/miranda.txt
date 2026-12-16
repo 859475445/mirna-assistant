@@ -1,0 +1,370 @@
+
+
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+miranda v3.3a    microRNA Target Scanning Algorithm
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+(c) 2003 Memorial Sloan-Kettering Cancer Center, New York
+
+Authors: Anton Enright, Bino John, Chris Sander and Debora Marks
+(mirnatargets (at) cbio.mskcc.org - reaches all authors)
+
+Software written by: Anton Enright
+Distributed for anyone to use under the GNU Public License (GPL),
+See the files 'COPYING' and 'LICENSE' for details
+
+If you use this software please cite:
+Enright AJ, John B, Gaul U, Tuschl T, Sander C and Marks DS;
+(2003) Genome Biology; 5(1):R1.
+
+   miranda comes with ABSOLUTELY NO WARRANTY;
+   This is free software, and you are welcome to redistribute it
+   under certain conditions; type `miranda --license' for details.
+
+Current Settings:
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+Query Filename: 	query.fa
+Reference Filename:	target.fa
+Gap Open Penalty:	-9.000000
+Gap Extend Penalty:	-4.000000
+Score Threshold:	168.000000
+Energy Threshold:	-10.000000 kcal/mol
+Scaling Parameter:	4.000000
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+   Forward:	Score: 172.000000  Q:2 to 17  R:52 to 71 Align Len (15) (93.33%) (93.33%)
+
+   Query:    3' uuggAUGACGAGCCGAAGUu 5'
+                    | ||||||||||||| 
+   Ref:      5' acagUCCUGCUCGGCUUCAa 3'
+
+   Energy:  -27.790001 kCal/Mol
+
+Scores for this hit:
+>miR-01	SIMTX001.1	172.00	-27.79	2 17	52 71	15	93.33%	93.33%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-01	SIMTX001.1	172.00	-27.79	172.00	-27.79	1	20	220	 52
+Complete
+
+
+   Forward:	Score: 170.000000  Q:2 to 19  R:52 to 71 Align Len (17) (82.35%) (88.24%)
+
+   Query:    3' uuGGAUGACGAGCCGAAGUu 5'
+                  ||| :| |||||||||| 
+   Ref:      5' aaCCUUUUACUCGGCUUCAa 3'
+
+   Energy:  -26.959999 kCal/Mol
+
+Scores for this hit:
+>miR-01	SIMTX014.1	170.00	-26.96	2 19	52 71	17	82.35%	88.24%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-01	SIMTX014.1	170.00	-26.96	170.00	-26.96	14	20	220	 52
+Complete
+
+
+   Forward:	Score: 195.000000  Q:2 to 20  R:147 to 167 Align Len (18) (100.00%) (100.00%)
+
+   Query:    3' gcUAUGGUCCAUUUCUCUGAg 5'
+                  |||||||||||||||||| 
+   Ref:      5' cgAUACCAGGUAAAGAGACUc 3'
+
+   Energy:  -41.330002 kCal/Mol
+
+Scores for this hit:
+>miR-02	SIMTX001.1	195.00	-41.33	2 20	147 167	18	100.00%	100.00%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-02	SIMTX001.1	195.00	-41.33	195.00	-41.33	25	21	220	 147
+Complete
+
+
+   Forward:	Score: 171.000000  Q:2 to 20  R:52 to 72 Align Len (18) (83.33%) (83.33%)
+
+   Query:    3' gcUAUGGUCCAUUUCUCUGAg 5'
+                  |||  | ||||||||||| 
+   Ref:      5' cgAUAGGACGUAAAGAGACUc 3'
+
+   Energy:  -24.910000 kCal/Mol
+
+Scores for this hit:
+>miR-02	SIMTX002.1	171.00	-24.91	2 20	52 72	18	83.33%	83.33%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-02	SIMTX002.1	171.00	-24.91	171.00	-24.91	26	21	220	 52
+Complete
+
+
+   Forward:	Score: 195.000000  Q:2 to 20  R:52 to 72 Align Len (18) (100.00%) (100.00%)
+
+   Query:    3' gcUAUGGUCCAUUUCUCUGAg 5'
+                  |||||||||||||||||| 
+   Ref:      5' cgAUACCAGGUAAAGAGACUc 3'
+
+   Energy:  -41.330002 kCal/Mol
+
+Scores for this hit:
+>miR-02	SIMTX015.1	195.00	-41.33	2 20	52 72	18	100.00%	100.00%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-02	SIMTX015.1	195.00	-41.33	195.00	-41.33	39	21	220	 52
+Complete
+
+
+   Forward:	Score: 200.000000  Q:2 to 21  R:52 to 73 Align Len (19) (100.00%) (100.00%)
+
+   Query:    3' caCGAUUCAGCCGCCCUCGAGa 5'
+                  ||||||||||||||||||| 
+   Ref:      5' guGCUAAGUCGGCGGGAGCUCu 3'
+
+   Energy:  -49.400002 kCal/Mol
+
+Scores for this hit:
+>miR-03	SIMTX003.1	200.00	-49.40	2 21	52 73	19	100.00%	100.00%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-03	SIMTX003.1	200.00	-49.40	200.00	-49.40	51	22	220	 52
+Complete
+
+
+   Forward:	Score: 200.000000  Q:2 to 21  R:147 to 168 Align Len (19) (100.00%) (100.00%)
+
+   Query:    3' caCGAUUCAGCCGCCCUCGAGa 5'
+                  ||||||||||||||||||| 
+   Ref:      5' guGCUAAGUCGGCGGGAGCUCu 3'
+
+   Energy:  -49.400002 kCal/Mol
+
+Scores for this hit:
+>miR-03	SIMTX009.1	200.00	-49.40	2 21	147 168	19	100.00%	100.00%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-03	SIMTX009.1	200.00	-49.40	200.00	-49.40	57	22	220	 147
+Complete
+
+
+   Forward:	Score: 169.000000  Q:2 to 20  R:53 to 74 Align Len (18) (83.33%) (88.89%)
+
+   Query:    3' uaucGAAUGUGAGUUCCUUCACa 5'
+                    | ||: |||||||||||| 
+   Ref:      5' auuaCCUAU-CUCAAGGAAGUGu 3'
+
+   Energy:  -25.010000 kCal/Mol
+
+Scores for this hit:
+>miR-04	SIMTX004.1	169.00	-25.01	2 20	53 74	18	83.33%	88.89%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-04	SIMTX004.1	169.00	-25.01	169.00	-25.01	76	23	220	 53
+Complete
+
+
+   Forward:	Score: 186.000000  Q:2 to 21  R:53 to 74 Align Len (19) (94.74%) (94.74%)
+
+   Query:    3' uauCGAAUGUGAGUUCCUUCACa 5'
+                   || |||||||||||||||| 
+   Ref:      5' cccGC-UACACUCAAGGAAGUGu 3'
+
+   Energy:  -32.250000 kCal/Mol
+
+Scores for this hit:
+>miR-04	SIMTX017.1	186.00	-32.25	2 21	53 74	19	94.74%	94.74%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-04	SIMTX017.1	186.00	-32.25	186.00	-32.25	89	23	220	 53
+Complete
+
+
+   Forward:	Score: 190.000000  Q:2 to 19  R:147 to 166 Align Len (17) (100.00%) (100.00%)
+
+   Query:    3' caCGAGCGCCGAAUUGGACc 5'
+                  ||||||||||||||||| 
+   Ref:      5' guGCUCGCGGCUUAACCUGg 3'
+
+   Energy:  -44.450001 kCal/Mol
+
+Scores for this hit:
+>miR-05	SIMTX004.1	190.00	-44.45	2 19	147 166	17	100.00%	100.00%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-05	SIMTX004.1	190.00	-44.45	190.00	-44.45	100	20	220	 147
+Complete
+
+
+   Forward:	Score: 175.000000  Q:2 to 16  R:52 to 71 Align Len (14) (100.00%) (100.00%)
+
+   Query:    3' cacgaGCGCCGAAUUGGACc 5'
+                     |||||||||||||| 
+   Ref:      5' gauacCGCGGCUUAACCUGg 3'
+
+   Energy:  -34.230000 kCal/Mol
+
+Scores for this hit:
+>miR-05	SIMTX005.1	175.00	-34.23	2 16	52 71	14	100.00%	100.00%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-05	SIMTX005.1	175.00	-34.23	175.00	-34.23	101	20	220	 52
+Complete
+
+
+   Forward:	Score: 190.000000  Q:2 to 19  R:147 to 166 Align Len (17) (100.00%) (100.00%)
+
+   Query:    3' caCGAGCGCCGAAUUGGACc 5'
+                  ||||||||||||||||| 
+   Ref:      5' guGCUCGCGGCUUAACCUGg 3'
+
+   Energy:  -44.450001 kCal/Mol
+
+Scores for this hit:
+>miR-05	SIMTX018.1	190.00	-44.45	2 19	147 166	17	100.00%	100.00%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-05	SIMTX018.1	190.00	-44.45	190.00	-44.45	114	20	220	 147
+Complete
+
+
+   Forward:	Score: 175.000000  Q:2 to 20  R:52 to 72 Align Len (18) (83.33%) (88.89%)
+
+   Query:    3' uuAGUGUAGACCGCCCAGUAg 5'
+                  ||| :| ||||||||||| 
+   Ref:      5' aaUCAGGUGUGGCGGGUCAUc 3'
+
+   Energy:  -34.230000 kCal/Mol
+
+Scores for this hit:
+>miR-06	SIMTX006.1	175.00	-34.23	2 20	52 72	18	83.33%	88.89%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-06	SIMTX006.1	175.00	-34.23	175.00	-34.23	126	21	220	 52
+Complete
+
+
+   Forward:	Score: 195.000000  Q:2 to 20  R:52 to 72 Align Len (18) (100.00%) (100.00%)
+
+   Query:    3' uuAGUGUAGACCGCCCAGUAg 5'
+                  |||||||||||||||||| 
+   Ref:      5' aaUCACAUCUGGCGGGUCAUc 3'
+
+   Energy:  -43.340000 kCal/Mol
+
+Scores for this hit:
+>miR-06	SIMTX019.1	195.00	-43.34	2 20	52 72	18	100.00%	100.00%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-06	SIMTX019.1	195.00	-43.34	195.00	-43.34	139	21	220	 52
+Complete
+
+
+   Forward:	Score: 200.000000  Q:2 to 21  R:52 to 73 Align Len (19) (100.00%) (100.00%)
+
+   Query:    3' uuAGAUGUUGGAUUAGACACCa 5'
+                  ||||||||||||||||||| 
+   Ref:      5' aaUCUACAACCUAAUCUGUGGu 3'
+
+   Energy:  -38.459999 kCal/Mol
+
+Scores for this hit:
+>miR-07	SIMTX007.1	200.00	-38.46	2 21	52 73	19	100.00%	100.00%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-07	SIMTX007.1	200.00	-38.46	200.00	-38.46	151	22	220	 52
+Complete
+
+
+   Forward:	Score: 200.000000  Q:2 to 21  R:147 to 168 Align Len (19) (100.00%) (100.00%)
+
+   Query:    3' uuAGAUGUUGGAUUAGACACCa 5'
+                  ||||||||||||||||||| 
+   Ref:      5' aaUCUACAACCUAAUCUGUGGu 3'
+
+   Energy:  -38.459999 kCal/Mol
+
+Scores for this hit:
+>miR-07	SIMTX013.1	200.00	-38.46	2 21	147 168	19	100.00%	100.00%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-07	SIMTX013.1	200.00	-38.46	200.00	-38.46	157	22	220	 147
+Complete
+
+
+   Forward:	Score: 170.000000  Q:2 to 15  R:52 to 71 Align Len (13) (100.00%) (100.00%)
+
+   Query:    3' uagaggUCAGCCGUUGGUAu 5'
+                      ||||||||||||| 
+   Ref:      5' gucgugAGUCGGCAACCAUa 3'
+
+   Energy:  -28.629999 kCal/Mol
+
+Scores for this hit:
+>miR-09	SIMTX009.1	170.00	-28.63	2 15	52 71	13	100.00%	100.00%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-09	SIMTX009.1	170.00	-28.63	170.00	-28.63	201	20	220	 52
+Complete
+
+
+   Forward:	Score: 171.000000  Q:2 to 20  R:52 to 72 Align Len (18) (83.33%) (83.33%)
+
+   Query:    3' cgAGGGAACAGCCCACCCAGu 5'
+                  |||  | ||||||||||| 
+   Ref:      5' gcUCCGGUCUCGGGUGGGUCa 3'
+
+   Energy:  -35.660000 kCal/Mol
+
+Scores for this hit:
+>miR-10	SIMTX010.1	171.00	-35.66	2 20	52 72	18	83.33%	83.33%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-10	SIMTX010.1	171.00	-35.66	171.00	-35.66	226	21	220	 52
+Complete
+
+
+   Forward:	Score: 200.000000  Q:2 to 21  R:52 to 73 Align Len (19) (100.00%) (100.00%)
+
+   Query:    3' cuAUGAUCUGGAGGUGUCUCUg 5'
+                  ||||||||||||||||||| 
+   Ref:      5' gaUACUAGACCUCCACAGAGAc 3'
+
+   Energy:  -45.200001 kCal/Mol
+
+Scores for this hit:
+>miR-11	SIMTX011.1	200.00	-45.20	2 21	52 73	19	100.00%	100.00%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-11	SIMTX011.1	200.00	-45.20	200.00	-45.20	251	22	220	 52
+Complete
+
+
+   Forward:	Score: 171.000000  Q:2 to 18  R:53 to 74 Align Len (16) (93.75%) (93.75%)
+
+   Query:    3' caugcaCUCGUCUAGUAACAACu 5'
+                      ||| |||||||||||| 
+   Ref:      5' cauuaaGAG-AGAUCAUUGUUGa 3'
+
+   Energy:  -24.250000 kCal/Mol
+
+Scores for this hit:
+>miR-12	SIMTX012.1	171.00	-24.25	2 18	53 74	16	93.75%	93.75%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-12	SIMTX012.1	171.00	-24.25	171.00	-24.25	276	23	220	 53
+Complete
+
+
+   Forward:	Score: 181.000000  Q:2 to 18  R:52 to 71 Align Len (16) (93.75%) (100.00%)
+
+   Query:    3' cagGUAAACCCGUCGCACCa 5'
+                   |:|||||||||||||| 
+   Ref:      5' ccgCGUUUGGGCAGCGUGGu 3'
+
+   Energy:  -36.200001 kCal/Mol
+
+Scores for this hit:
+>miR-13	SIMTX013.1	181.00	-36.20	2 18	52 71	16	93.75%	100.00%
+
+Seq1,Seq2,Tot Score,Tot Energy,Max Score,Max Energy,Strand,Len1,Len2,Positions
+>>miR-13	SIMTX013.1	181.00	-36.20	181.00	-36.20	301	20	220	 52
+Complete
+
+Scan Complete
+

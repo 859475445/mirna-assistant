@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>04 · miRNA 功能图谱 | 模拟演示</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1280px;padding:26px;background:#f3f6f6;color:#173649;font:15px/1.65 Arial,"Microsoft Yahei",sans-serif}header,.line,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:28px;margin:0}small{letter-spacing:2px;color:#147467;font-weight:bold}main,section{padding:20px;margin:14px 0;background:white;border:1px solid #dde6e7;border-radius:14px}button,select,summary{border:1px solid #d3dfe3;color:inherit;padding:8px 13px;background:white;border-radius:8px;cursor:pointer;font-size:14px}button:hover,summary:hover{background:#edf6f4}button.on{background:#125e64;color:white}aside{background:#ffefd3;color:#784d0c;padding:9px 14px;border-radius:8px;margin:12px 0}details{position:relative}details div{position:absolute;z-index:5;width:275px;max-height:300px;overflow:auto;box-shadow:0 4px 15px #193d5226;background:white;padding:10px;border-radius:8px}label{display:block;padding:3px;cursor:pointer}input{accent-color:#087d79}nav{border-bottom:1px solid #dbe4e8;padding-bottom:12px}#count{font-size:17px;font-weight:bold;color:#155f65;margin:12px 0 0}.scroll{overflow:auto}svg{display:block;width:100%;min-width:880px}svg [data-key]{cursor:pointer}svg [data-key]:hover{opacity:.6}p{margin:7px 0;color:#50697b;font-size:14px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{text-align:left;padding:9px;border-bottom:1px solid #e3ebef}th{background:#eff6f7}a{color:#116462}h3{margin:0}.right{margin-left:auto}@media(max-width:680px){body{padding:9px}main,section{padding:12px}details{position:static}details div{left:12px}}
+</style>
+<header><div><small>04　/　FUNCTIONAL ATLAS</small><h1>miRNA 靶基因功能图谱</h1></div><b id="cohort"></b></header>
+<aside>合成演示 · SIMG 与真实词条之间为人工示例映射。上游 QC 未放行，不能据此推断真实功能、调控方向或因果关系。</aside>
+<section><div class="line"><select id="db"><option value="KEGG">KEGG 通路</option><option value="BP">GO · 生物过程</option><option value="MF">GO · 分子功能</option><option value="CC">GO · 细胞组分</option><option value="all">全部词条</option></select>
+<details id="mi"></details><details id="ge"></details><details id="te"></details><button id="reset">重置</button><button class="right" id="csv">导出关联 CSV</button></div>
+<div id="count"></div><p>可多选。类别内取并集，类别间取交集。筛选只改变视图，统计检验始终使用上方标明的原始基因集。</p></section>
+<main><nav></nav><p id="note"></p><div class="scroll" id="plot"></div></main>
+<section><h3>完整检验中的对应词条</h3><p id="explain"></p><div class="scroll"><table><thead><tr><th>类别</th><th>编号 · 查看原库</th><th>词条</th><th>当前基因数</th><th>命中 k/n</th><th>背景 K/N</th><th>倍数</th><th>P</th><th>BH 校正 P</th></tr></thead><tbody></tbody></table></div>
+<p>检验单位为去重基因。18 个模拟背景基因均参与靶向搜索。单侧超几何检验，对 18 个候选词条统一 BH 校正，含零命中。未校正 miRNA 靶标选择偏倚。若需对所选 miRNA 重新检验，请生成新任务并确认输入范围。</p></section>
+<script>
+const D=__DATA__, $=s=>document.querySelector(s),U=x=>[...new Set(x)], T=D.terms, P=D.pairs, n=T[0].n
+let view=0,rows=[]
+$('#cohort').textContent=(D.mode=='both'?'双方法共同支持':'双方法并集')+'　'+P.length+' 对 · '+n+' / 18 个基因'
+$('#explain').textContent=n===18?'前景覆盖整个背景，仅展示注释，停用显著性检验。':'全体 18 个词条中，BH 校正 P < 0.05 的有 '+T.filter(t=>t.q<.05).length+' 个。未达阈值的词条仍可浏览。'
+function menu(k,title,values){
+ let m=$('#'+k);m.innerHTML='<summary>'+title+'</summary><div><button>清空本项</button>'+values.map(([id,l])=>'<label><input type="checkbox" value="'+id+'"> '+l+'</label>').join('')+'</div>'
+ m.dataset.title=title;m.querySelector('button').onclick=()=>{m.querySelectorAll('input').forEach(e=>e.checked=false);draw()};m.onchange=draw}
+menu('mi','miRNA',D.ids.map(x=>[x,x]));menu('ge','靶基因',U(P.map(x=>x.gene)).sort().map(x=>[x,x]));menu('te','通路 / 词条',T.map(t=>[t.id,t.db+' · '+t.name]))
+document.addEventListener('click',e=>document.querySelectorAll('details').forEach(m=>{if(!m.contains(e.target))m.open=false}))
+const names=['桑基图','气泡图','基因–词条矩阵','词条重叠热图','关联明细']
+$('nav').innerHTML=names.map((s,i)=>'<button onclick="view='+i+';draw()">'+s+'</button>').join('')+'<button class="right" id="svg">导出 SVG</button>'
+$('#db').onchange=()=>{document.querySelectorAll('#te input').forEach(e=>e.checked=false);draw()}
+$('#te').onchange=()=>{$('#db').value='all';draw()}
+$('#reset').onclick=()=>{document.querySelectorAll('input').forEach(e=>e.checked=false);$('#db').value='KEGG';draw()}
+const text=(x,y,s,a='start',color='#193e51',size=14)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'" text-anchor="'+a+'">'+s+'</text>'
+function box(x,y,w,h,c,tip){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="2"><title>'+tip+'</title></rect>'}
+function save(str,file){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str]));a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('#svg').onclick=()=>save($('svg').outerHTML,'SIM-'+view+'.svg')
+const cols=['miRNA','mature_5to3','gene','transcripts','methods','db','id','name','simulation']
+$('#csv').onclick=()=>save('\ufeff'+[cols,...rows.map(r=>cols.map(k=>r[k]))].map(x=>x.join(',')).join('\r\n'),'SIM-links.csv')
+function draw(){
+ let [A,B,C]=['mi','ge','te'].map(k=>{let m=$('#'+k),v=[...m.querySelectorAll('input:checked')].map(e=>e.value);m.querySelector('summary').textContent=m.dataset.title+(v.length?' · '+v.length:'');return v})
+ let terms=T.filter(t=>($('#db').value=='all'||t.db==$('#db').value)&&(!C.length||C.includes(t.id)))
+ rows=P.filter(x=>(!A.length||A.includes(x.miRNA))&&(!B.length||B.includes(x.gene))).flatMap(x=>terms.filter(t=>t.genes.includes(x.gene)).map(t=>({...x,...t})))
+ let ms=U(rows.map(x=>x.miRNA)).sort(),gs=U(rows.map(x=>x.gene)).sort(),ts=terms.filter(t=>rows.some(r=>r.id==t.id)),ids=ts.map(t=>t.id)
+ const members=t=>U(rows.filter(x=>x.id==t.id).map(x=>x.gene)),fmt=x=>x==null?'—':+x.toPrecision(4)
+ $('#count').textContent=ms.length+' 条 miRNA　 /　'+gs.length+' 个基因　 /　'+ts.length+' 个命中词条　 /　'+rows.length+' 条三元关系'
+ $('#note').textContent=['带宽为不重复的 miRNA–基因–词条组合数，非丰度或调控强度。点击节点可聚焦。','横轴为当前命中基因占当前可见基因的比例，圆面积表示基因数。颜色表示原始检验的 BH 校正 P 是否低于 0.05。','深色格表示该基因映射到对应词条。悬停查看关联 miRNA。','按当前可见基因集计算 Jaccard 相似度。数值越大，共享基因比例越高。','每行对应一条模拟三元关系。导出可获得序列、转录本和预测方法。'][view]
+ $('tbody').innerHTML=terms.map(t=>'<tr><td>'+t.db+'</td><td><a target="_blank" rel="noopener" href="'+(t.db=='KEGG'?'https://www.kegg.jp/pathway/':'https://amigo.geneontology.org/amigo/term/')+t.id+'">'+t.id+'</a></td><td>'+t.name+'</td><td>'+members(t).length+'</td><td>'+t.k+'/'+n+'</td><td>'+t.K+'/18</td><td>'+fmt(t.fold)+'</td><td>'+fmt(t.p)+'</td><td>'+fmt(t.q)+'</td></tr>').join('')
+ document.querySelectorAll('nav button').forEach((e,i)=>e.className=i==view?'on':i==5?'right':'')
+ $('#svg').disabled=view==4||!rows.length;$('#csv').disabled=!rows.length
+ let plot=$('#plot');if(!rows.length){plot.innerHTML='<aside>没有符合条件的关联。请检查预测集合与筛选项。</aside>';return}
+ if(view==4){plot.innerHTML='<table><tr>'+['miRNA','靶基因','方法','编号','词条'].map(k=>'<th>'+k+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+[r.miRNA,r.gene,r.methods,r.id,r.name].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';return}
+ let s='',h=0,w=1120
+ if(view==0){
+ let sets=[ms,gs,ids],xs=[118,502,843],keys=['miRNA','gene','id'],colors=['#24659a','#008777','#c67b34'],L=Math.max(...sets.map(x=>x.length)),H=Math.max(330,L*34),u=(H-23*L)/rows.length
+ h=H+112
+ let pos=sets.map((set,i)=>{let gap=(H-u*rows.length)/set.length,y=64+gap/2;s+=text(xs[i],49,['miRNA','预测靶基因','功能词条'][i],'middle',colors[i],16)
+ return Object.fromEntries(set.map(k=>{let b=rows.filter(r=>r[keys[i]]==k).length*u,a=y;y+=gap+b;return [k,{a,b,out:a,in:a}]}))})
+ for(let i=0;i<2;i++)for(let a of sets[i])for(let b of sets[i+1]){
+ let count=rows.filter(r=>r[keys[i]]==a&&r[keys[i+1]]==b).length;if(!count)continue
+ let f=pos[i][a],t=pos[i+1][b],v=count*u,y=f.out+v/2,z=t.in+v/2,x=xs[i]+12,X=xs[i+1],c=(x+X)/2
+ s+='<path d="M'+x+' '+y+' C'+c+' '+y+' '+c+' '+z+' '+X+' '+z+'" stroke="'+colors[i]+'" stroke-width="'+v+'" stroke-opacity=".29" fill="none"><title>'+a+' → '+b+' · '+count+' 组</title></path>';f.out+=v;t.in+=v}
+ sets.forEach((set,i)=>set.forEach((k,j)=>{let {a,b}=pos[i][k],x=xs[i],y=a+b/2,l=i==2?ts[j].name:k
+ s+='<g data-key="'+['mi','ge','te'][i]+'" data-id="'+k+'">'+box(x,a,12,b,colors[i],k)+'<g stroke="white" stroke-width="4" paint-order="stroke">'+text(i==0?x-10:x+19,y+5,l,i==0?'end':'start')+'</g></g>'}))
+ }else if(view==1){
+ h=ts.length*43+144
+ for(let i=0;i<=5;i++){let x=230+i*152;s+=box(x,76,1,h-119,'#d8e6eb','')+text(x,64,i*20+'%','middle')}
+ s+=text(15,57,'基因占比','start')+text(1110,23,'橙色 < 0.05　蓝色 ≥ 0.05　灰色未检验','end')
+ ts.forEach((t,i)=>{let k=members(t).length,y=100+i*43,x=230+760*k/gs.length
+ s+=text(15,y+5,t.name)+ '<circle cx="'+x+'" cy="'+y+'" r="'+Math.sqrt(k)*4.5+'" fill="'+(t.q==null?'#8997a4':t.q<.05?'#c56e20':'#24659a')+'"><title>'+members(t).join(' ')+'</title></circle>'+text(1090,y+5,k+'/'+gs.length,'end')})
+ }else{
+ let list=view==2?gs:ts.map(t=>t.name),dx=Math.min(110,850/list.length),top=view==2?136:208
+ h=top+ts.length*39+47
+ list.forEach((l,j)=>{s+='<g transform="translate('+(218+dx*(j+.5))+' '+(top-10)+') rotate(-60)">'+text(0,0,l)+'</g>'})
+ ts.forEach((t,i)=>{let y=top+i*39,a=members(t);s+=text(12,y+22,t.name)
+ list.forEach((l,j)=>{let b=view==2?[l]:members(ts[j]),shared=a.filter(g=>b.includes(g)),val=view==2?shared.length:shared.length/U([...a,...b]).length,x=218+j*dx
+ s+=box(x,y,dx-3,36,'hsl(175,58%,'+(96-val*67)+'%)',view==2?rows.filter(r=>r.gene==l&&r.id==t.id).map(r=>r.miRNA).join(' '):shared.join(' '))
+ if(view==3)s+=text(x+dx/2-1,y+23,+val.toFixed(2),'middle',val>.55?'white':'#183c50',12)})})
+ }
+ plot.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" font-family="Arial,Noto Sans CJK SC, sans-serif" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="height:auto">'+box(0,0,w,h,'white','')+text(12,22,'模拟映射   /   '+names[view]+'   /   '+$('#db').selectedOptions[0].textContent+'   /   '+(D.mode=='both'?'双方法交集':'并集'),'start','#126c68',15)+s+text(12,h-10,['带宽 = 三元组合数','圆面积 = 基因数，横轴 = 可见基因占比','深色 = 存在映射','Jaccard = 交集 / 并集'][view]+'   ·   人工注释，仅供演示   ·   '+ms.length+' miRNAs / '+gs.length+' genes / '+ts.length+' terms','start','#586f7b',13)+'</svg>'
+ plot.querySelectorAll('[data-key]').forEach(g=>g.onclick=()=>{let m=$('#'+g.dataset.key);m.querySelectorAll('input').forEach(e=>e.checked=e.value==g.dataset.id);draw()})
+}
+draw()
+</script></html>

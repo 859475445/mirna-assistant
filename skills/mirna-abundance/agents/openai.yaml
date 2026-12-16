@@ -1,0 +1,13 @@
+interface:
+  display_name: miRNA · 丰度与组成分析
+  short_description: 核对清洗读段和注释，比较两组丰度、交集、长度、首碱基及家族构成
+  default_prompt: 请使用 $mirna-abundance 预览合成六库的丰度分析方案，等我确认后出图。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

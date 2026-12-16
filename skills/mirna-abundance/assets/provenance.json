@@ -1,0 +1,9 @@
+{
+  "upstream": {
+    "action": "hold",
+    "actor": "test",
+    "reason": "FastQC flags need review",
+    "receipt": "76d6a9d5ee5c4f1e66a0568f3d57abe4348f96986825298f832ea5254a761ef3"
+  },
+  "note": "Synthetic dry run only. Legacy mock reference, invented family lookup, E = experimental / T = control by demonstration convention."
+}

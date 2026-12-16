@@ -1,0 +1,99 @@
+<style>
+#studio{border-top:4px solid #126965;padding:16px 18px}#studio .line{margin:7px 0}#studio select{padding:7px}#studio label{font-size:13px;font-weight:600}
+#panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,475px),1fr));gap:14px;margin:12px 0}
+#panels article{border:1px solid #dbe5e8;border-radius:9px;padding:8px;min-width:0}
+#panels svg{min-width:0;width:100%;height:auto}#panels .line{margin:0 4px}#panels button{padding:5px 9px}#studio a{font-size:14px}#studio summary{width:fit-content}
+#panels article:only-child{max-width:825px;margin:auto;width:100%}#studio [hidden]{display:none}
+@media print{body>*:not(#studio),#studio>:not(#panels),#panels .line{display:none!important}#panels{grid-template-columns:1fr 1fr}#studio{border:none}}
+</style>
+<section id="studio">
+<div class="line"><small>FIGURES　/　论文图形</small><a href="#library" id="gotoCat">检索官方目录</a><a href="#plotSection">桑基图、矩阵与热图 ↓</a><button id="restore" class="right">恢复默认图</button></div>
+<div class="line">
+<label>组合 <select id="scope"><option value="all">KEGG + GO</option><option value="KEGG">仅 KEGG</option><option value="GO">仅 GO</option></select></label>
+<label>GO 分类 <select id="aspect"><option value="any">BP / CC / MF</option><option>BP</option><option>CC</option><option>MF</option></select></label>
+<label>每类 <select id="limit"><option value="99">全部</option><option value="2">Top 2</option><option value="3">Top 3</option><option value="5">Top 5</option><option value="10">Top 10</option></select></label>
+<label>排序 <select id="order"><option value="k">命中数 ↓</option><option value="q">BH 校正 P ↑</option><option value="fold">富集倍数 ↓</option></select></label>
+<label>词条 <select id="lang"><option value="en">英文</option><option value="zh">中文</option></select></label>
+<label>范围 <select id="cut"><option value="any">全部命中</option><option value="sig">BH 校正 P &lt; 0.05</option></select></label>
+</div>
+<div id="filters"></div>
+<div id="panels"></div>
+<p>上图使用完整检验的数值。组合、分类、排序与 Top N 只改变上图。选择 miRNA 或基因只保留相关词条，不改变各词条的统计量。下方关系图显示筛选后的子集。气泡面积表示命中数，横轴 GeneRatio = k/n。GO 按生物过程 BP、细胞组分 CC、分子功能 MF 分组。</p>
+<details><summary>如何选图 · 论文图例与适用范围</summary>
+<p>比较通路的基因比例和命中数，选 <a target="_blank" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8727870/">KEGG 气泡图</a>。比较功能分类，选 <a target="_blank" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10800880/">GO 分组柱状图（图 4）</a>。棒棒糖图简化柱形，便于比较数量，亦可切换富集倍数查看相对背景的大小。</p>
+<p>追溯单条 miRNA 用 <a target="_blank" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13312753/">桑基图</a>。寻找共同靶基因用基因–词条矩阵。查看功能冗余用词条重叠热图，借鉴 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2981572/" target="_blank">Enrichment Map</a> 的基因集重叠思路。文献中的 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9275863/" target="_blank">弦图</a> 适合较小关系集，本版用矩阵保留标签。没有表达方向数据时，不推断激活或抑制。</p>
+</details></section>
+<script>
+(()=>{
+const studio=$('#studio'),panels=$('#panels'),get=id=>document.getElementById(id), val=id=>get(id).value
+$('header').after($('aside'),studio)
+if(!$('#library'))get('gotoCat').hidden=true
+$('main').id='plotSection'
+get('filters').append($('#db').closest('section'))
+get('reset').textContent='清除关联筛选'
+get('csv').textContent='导出关联 CSV（不受上方排版影响）'
+get('db').insertAdjacentHTML('afterend','<span style="font-size:13px;color:#426477">关联筛选</span>')
+get('filters').firstElementChild.style='padding:0;margin:6px 0;border:none'
+$('#db').value='all';$('#db').hidden=true
+$('#example')&&($('#example').textContent='关系图与原始检验表')
+const en={'hsa04910':'Insulin signaling pathway','hsa04152':'AMPK signaling pathway','hsa03320':'PPAR signaling pathway','hsa04151':'PI3K-Akt signaling pathway','hsa04976':'Bile secretion','hsa04010':'MAPK signaling pathway','GO:0006629':'lipid metabolic process','GO:0006355':'regulation of DNA-templated transcription','GO:0007165':'signal transduction','GO:0006954':'inflammatory response','GO:0005515':'protein binding','GO:0005524':'ATP binding','GO:0004672':'protein kinase activity','GO:0003677':'DNA binding','GO:0005634':'nucleus','GO:0005737':'cytoplasm','GO:0005886':'plasma membrane','GO:0005739':'mitochondrion'}
+const colors={KEGG:'#275c98',BP:'#007a73',CC:'#bc5b25',MF:'#725899'}, titles={KEGG:'Human pathway labels',BP:'Biological process',CC:'Cellular component',MF:'Molecular function'}
+function exportPic(id,format){
+ let chart=get('fig'+id),src=chart.outerHTML,file='SIM-'+id+'-'+val('kind'+id)
+ if(format=='svg'){save(src,file+'.svg');return}
+ let img=new Image(),canvas=document.createElement('canvas')
+ img.onload=()=>{canvas.width=img.naturalWidth*4;canvas.height=img.naturalHeight*4;canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);let a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download=file+'.png';a.click()}
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src)
+}
+for(let id of ['KEGG','GO']){
+ const article=document.createElement('article');article.id='panel'+id
+ article.innerHTML='<div class="line"><b>'+id+'</b><select aria-label="'+id+' 图形" id="kind'+id+'"><option value="bubble">气泡图</option><option value="bar">横向柱状图</option><option value="dot">棒棒糖图</option><option value="fold">富集倍数图</option></select><button class="right">SVG</button><button>PNG</button></div><div id="chart'+id+'"></div>'
+ panels.append(article);get('kind'+id).value=id=='GO'?'bar':'bubble'
+ article.querySelectorAll('button').forEach(b=>b.onclick=()=>exportPic(id,b.textContent.toLowerCase()))
+}
+function build(id,visible){
+ let isK=id=='KEGG',kind=val('kind'+id),bubble=kind=='bubble',fold=kind=='fold',groups=isK?['KEGG']:['BP','CC','MF'].filter(k=>val('aspect')=='any'||k==val('aspect')),order=val('order')
+ let data=groups.map(d=>T.filter(t=>t.db==d&&visible.has(t.id)&&(val('cut')=='any'||t.q!=null&&t.q<.05)).sort((a,b)=>(order=='q'?a.q-b.q:b[order]-a[order])||a.id.localeCompare(b.id)).slice(0,+val('limit'))).filter(x=>x.length)
+ let all=data.flat(),q=t=>t.q==null?'NA':t.q.toPrecision(3),metric=t=>bubble?t.k/t.n:fold?t.fold:t.k
+ let W=650,H=620,L=290,R=565,top=99,base=492,span=R-L,mx=Math.max(0,...all.map(metric)),delta=bubble?.1:fold?.25:Math.max(1,Math.ceil(mx/5)),ticks=Math.max(1,Math.ceil(mx/delta)),max=delta*ticks
+ const txt=(x,y,v,a='start',size=15,c='#152e43',bold=400)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+a+'" font-weight="'+bold+'">'+v+'</text>'
+ const line=(x,y,u,v,c,w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+ let s=box(0,0,W,H,'white','')+txt(18,33,isK?'A':'B','start',25,'#14364a',700)+txt(55,33,isK?'KEGG pathways':'Gene Ontology','start',23,'#14364a',700)+txt(630,31,'SIMULATED','end',13,'#9b4b1a',700)
+ s+=txt(18,61,'Target genes   n = '+n+'     /     Background   N = '+T[0].N+'     /     '+(D.mode=='both'?'Consensus':'Union'),'start',14,'#506678')+line(18,76,632,76,'#d0dce2')
+ if(!all.length){get('chart'+id).innerHTML='<aside>该范围内没有命中词条。可更改筛选条件，或检查是否有显著结果。</aside>';get('panel'+id).querySelectorAll('button').forEach(b=>b.disabled=true);return}
+ get('panel'+id).querySelectorAll('button').forEach(b=>b.disabled=false)
+ for(let j=0;j<=ticks;j++){let x=L+j*span/ticks;s+=line(x,top,x,base,'#e1e8eb')+txt(x,base+20,+((j*delta).toFixed(3)),'middle',13)}
+ s+=txt(632,94,'BH adj. P','end',13,'#526477',600)+line(L,base,R,base,'#7d929e')
+ if(fold&&max>=1)s+=line(L+span/max,top,L+span/max,base,'#a39886',1.6)
+ let y=top,dy=(base-top-data.length*25)/all.length
+ for(let group of data){
+ let d=group[0].db,c=colors[d]
+ s+=txt(18,y+14,d+'   /   '+titles[d],'start',14,c,700);y+=25
+ for(let t of group){
+ let x=L+span*metric(t)/max,cy=y+dy/2,name=val('lang')=='zh'?t.name:en[t.id]||t.id
+ s+='<g><title>'+t.id+' · '+t.k+'/'+t.n+' · '+t.genes.join(', ')+'</title>'
+ if(name.length>33)s+=txt(L-13,cy-2,'regulation of DNA-templated','end',12)+txt(L-13,cy+11,'transcription','end',12)
+ else s+=txt(L-13,cy+5,name,'end',15)
+ if(bubble)s+='<circle cx="'+x+'" cy="'+cy+'" r="'+Math.sqrt(t.k)*Math.min(5,dy*.42/Math.sqrt(Math.max(...all.map(t=>t.k))))+'" fill="'+c+'" opacity=".9"/>'
+ else if(kind=='dot')s+=line(L,cy,x,cy,c,2.5)+'<circle cx="'+x+'" cy="'+cy+'" r="6" fill="'+c+'"/>'
+ else s+=box(L,cy-Math.min(10,dy*.29),x-L,Math.min(20,dy*.58),c,t.id)
+ s+=txt(632,cy+5,q(t),'end',14,'#435b70')+'</g>';y+=dy
+ }}
+ s+=txt((L+R)/2,538,bubble?'GeneRatio (k / n)':fold?'Fold enrichment':'Gene count (k)','middle',16,'#19394b',600)
+ if(bubble){s+=txt(19,568,'Gene count','start',14);[2,4,6].forEach((k,i)=>{s+='<circle cx="'+(130+i*68)+'" cy="563" r="'+Math.sqrt(k)*Math.min(5,dy*.42/Math.sqrt(Math.max(...all.map(t=>t.k))))+'" fill="#678195"/>'+txt(148+i*68,568,k)})}
+ s+=txt(630,568,all.length+' terms shown','end',14,'#536578')+line(18,582,632,582,'#d0dce2')+txt(18,605,'Illustrative mappings only   /   BH across 18 terms   /   '+(n==18?'No test':'Adjusted P < 0.05: '+T.filter(t=>t.q!=null&&t.q<.05).length),'start',13,'#627482')
+ get('chart'+id).innerHTML='<svg id="fig'+id+'" xmlns="http://www.w3.org/2000/svg" width="650" height="620" viewBox="0 0 650 620" font-family="Arial, Noto Sans CJK SC, sans-serif">'+s+'</svg>'
+}
+function update(){
+ let vis=new Set(rows.map(r=>r.id))
+ for(let k of ['KEGG','GO']){get('panel'+k).hidden=val('scope')!='all'&&val('scope')!=k;build(k,vis)}
+ panels.style.gridTemplateColumns=val('scope')=='all'?'':'1fr'
+}
+const prev=draw;draw=function(){prev();update()}
+$('#reset').onclick=()=>{document.querySelectorAll('#filters input').forEach(e=>e.checked=false);$('#db').value='all';draw()}
+get('restore').onclick=()=>{studio.querySelectorAll('select').forEach(el=>el.selectedIndex=0);get('kindGO').value='bar';$('#reset').click()}
+studio.addEventListener('change',update)
+if(get('apply'))get('apply').addEventListener('click',()=>{if(get('feedback').textContent.includes('图谱未改变'))return;get('scope').value='all';get('aspect').value='any';update();studio.scrollIntoView()})
+draw()
+})()
+</script>

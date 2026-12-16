@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+state.json
+0[0-5]/
+pending-*/
+runs/

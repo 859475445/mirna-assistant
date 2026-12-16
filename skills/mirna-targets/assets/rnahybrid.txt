@@ -1,0 +1,47 @@
+SIMTX001.1:220:miR-01:20:-31.4:0.001426:51:U  AGUC              G: AC    CUGCUCGGCUUCAA : UG    GACGAGCCGAAGUU :U  GAU                
+SIMTX014.1:220:miR-01:20:-29.3:0.004865:51:C     UU A           C: AACCU  U CUCGGCUUCAA : UUGGA  A GAGCCGAAGUU :      UG C            
+SIMTX001.1:220:miR-02:21:-43.2:0.000002:146:C                     A: CGAUACCAGGUAAAGAGACUC : GCUAUGGUCCAUUUCUCUGAG :                       
+SIMTX002.1:220:miR-02:21:-27.7:0.014635:51:C     GG C            G: CGAUA  A GUAAAGAGACUC : GCUAU  U CAUUUCUCUGAG :      GG C             
+SIMTX008.1:220:miR-02:21:-25.1:0.064111:5:A                   A: GGU CCAGG  AAGGGACU : CUA GGUCC  UUCUCUGA :G   U     AU        G
+SIMTX009.1:220:miR-02:21:-20.5:0.611720:186: U     UU    CC        A:  GUGCC  GUGG  GGAGGUUC :  UAUGG  CAUU  UCUCUGAG :GC     UC               
+SIMTX011.1:220:miR-02:21:-23.0:0.199912:51:G        ACCUCCAC       G: GAUACUAG        AGAGACU : CUAUGGUC        UCUCUGA :G        CAUU           G
+SIMTX015.1:220:miR-02:21:-43.4:0.000002:51:A                     G: CGAUACCAGGUAAAGAGACUC : GCUAUGGUCCAUUUCUCUGAG :                       
+SIMTX023.1:220:miR-02:21:-23.1:0.188844:162: C    AGA      GUGGCCU       G:  AUGC   AGGUGA       AGAGACU :  UAUG   UCCAUU       UCUCUGA :GC    G                      G
+SIMTX003.1:220:miR-03:22:-51.6:0.000000:51:C                      G: GUGCUAAGUCGGCGGGAGCUCU : CACGAUUCAGCCGCCCUCGAGA :                        
+SIMTX009.1:220:miR-03:22:-51.6:0.000000:146:C                      G: GUGCUAAGUCGGCGGGAGCUCU : CACGAUUCAGCCGCCCUCGAGA :                        
+SIMTX010.1:220:miR-03:22:-25.0:0.137107:25: G   CUCCGC   C  AGCACUU        C:  GCU      GUC GC       GGGGGCUC :  CGA      CAG CG       CCCUCGAG :CA   UU       C                 A
+SIMTX011.1:220:miR-03:22:-30.0:0.010322:103:A      CAAUUGGUGUCCGC       GCACCGCUC       G: GUGCUG              GUCGGCG         GGGGUUC : CACGAU              CAGCCGC         CCUCGAG :       U                                    A
+SIMTX016.1:220:miR-03:22:-35.4:0.000561:51:A   GACCUA             C: UGC      UGGCGGGAGCUCU : ACG      GCCGCCCUCGAGA :C   AUUCA               
+SIMTX004.1:220:miR-04:23:-29.0:0.009408:49:  U  CA    CUAU             C:   GC  UUAC    CUCAAGGAAGUGU :   CG  AAUG    GAGUUCCUUCACA :UAU        U                 
+SIMTX017.1:220:miR-04:23:-35.8:0.000202:55:  C                    C:   GC UACACUCAAGGAAGUGU :   CG AUGUGAGUUCCUUCACA :UAU  A                  
+SIMTX004.1:220:miR-05:20:-45.9:0.000001:146:G                    U: GUGCUCGCGGCUUAACCUGG : CACGAGCGCCGAAUUGGACC :                      
+SIMTX005.1:220:miR-05:20:-35.1:0.000263:56:    C               U:     CGCGGCUUAACCUGG :     GCGCCGAAUUGGACC :CACGA                
+SIMTX009.1:220:miR-05:20:-22.6:0.272994:12:     A     G        A:      GUGGU UUAACCUG :      CGCCG AAUUGGAC :CACGAG              C
+SIMTX017.1:220:miR-05:20:-22.2:0.329764:178:G   GGGA    C   CACCCACCUCCG        C: GUG    UUGU GCU            UGACCUGG : CAC    AGCG CGA            AUUGGACC :    G       C                        
+SIMTX018.1:220:miR-05:20:-46.8:0.000000:146:A                    G: GUGCUCGCGGCUUAACCUGG : CACGAGCGCCGAAUUGGACC :                      
+SIMTX006.1:220:miR-06:21:-38.7:0.000037:51:C     G  G            G: AAUCA GU UGGCGGGUCAUC : UUAGU UA ACCGCCCAGUAG :      G  G             
+SIMTX010.1:220:miR-06:21:-27.8:0.017422:53: C  CG    CG           A:  UC  GUCU  GGUGGGUCAUU :  AG  UAGA  CCGCCCAGUAG :UU  UG                  
+SIMTX012.1:220:miR-06:21:-26.1:0.044250:100:U      CUACC  GCU    CAGGUAUUUAUUGG        U: GUCACG     UC   UGGC              GGGUCGUC : UAGUGU     AG   ACCG              CCCAGUAG :U                                           
+SIMTX019.1:220:miR-06:21:-46.5:0.000000:51:G                     A: AAUCACAUCUGGCGGGUCAUC : UUAGUGUAGACCGCCCAGUAG :                       
+SIMTX007.1:220:miR-07:22:-40.6:0.000008:51:A                      C: AAUCUACAACCUAAUCUGUGGU : UUAGAUGUUGGAUUAGACACCA :                        
+SIMTX013.1:220:miR-07:22:-40.7:0.000007:146:G                      C: AAUCUACAACCUAAUCUGUGGU : UUAGAUGUUGGAUUAGACACCA :                        
+SIMTX006.1:220:miR-08:23:-21.8:0.411931:37:A      CACA   UCAAU          G: GAUUUC     GC     CAGGUGUGGC : CUGGAG     CG     GUUCAUAUCG :       AUUUA                  
+SIMTX008.1:220:miR-08:23:-28.6:0.010773:51:G   ACGUUUC             U: GAC       UGCCAAGUAUAGC : CUG       ACGGUUCAUAUCG :    GAGAUUU              
+SIMTX003.1:220:miR-09:20:-22.4:0.259870:48:A   GUG  A     GCGGGAGCUCU        C: AUC   CU AGUCG           GCAGCCAU : UAG   GG UCAGC           CGUUGGUA :    A                             U
+SIMTX009.1:220:miR-09:20:-32.6:0.000816:51:U   G G              C: GUC U AGUCGGCAACCAUA : UAG G UCAGCCGUUGGUAU :    A G               
+SIMTX010.1:220:miR-10:21:-38.7:0.000084:51:G     GG C            U: GCUCC  U UCGGGUGGGUCA : CGAGG  A AGCCCACCCAGU :      GA C             
+SIMTX020.1:220:miR-10:21:-24.1:0.199233:178:A   A  GCG  CA  AUCC        C: GCU CC   UG  CG    GUGGGUCG : CGA GG   AC  GC    CACCCAGU :    G  A    A   C            
+SIMTX002.1:220:miR-11:22:-20.7:0.669915:60:C   AAG     CG   GGGAUGUCGCCAU       G: GUA   AGACU  UCC             AUAGAGA : UAU   UCUGG  AGG             UGUCUCU :C   GA                               G
+SIMTX011.1:220:miR-11:22:-47.0:0.000000:51:G                      U: GAUACUAGACCUCCACAGAGAC : CUAUGAUCUGGAGGUGUCUCUG :                        
+SIMTX015.1:220:miR-11:22:-20.0:0.807501:116:         G   A        C:          CUC GCAGAGAU :          GAG UGUCUCUG :CUAUGAUCUG   G         
+SIMTX017.1:220:miR-11:22:-20.1:0.789483:166:C        A   G        U: AUAC AGA CUC GUGGGGAU : UAUG UCU GAG UGUCUCUG :C    A   G   G         
+SIMTX022.1:220:miR-11:22:-20.6:0.686213:173:A     CU  C      AAUGAGUUCAGUAA        G: AUACU  GG ACUUCC              GUGGGGAC : UAUGA  UC UGGAGG              UGUCUCUG :C                                       
+SIMTX012.1:220:miR-12:23:-27.6:0.022187:58:     A                 A:      GAG AGAUCAUUGUUGA :      CUC UCUAGUAACAACU :CAUGCA   G              
+SIMTX013.1:220:miR-13:20:-38.0:0.000047:54:  G                 A:   CGUUUGGGCAGCGUGGU :   GUAAACCCGUCGCACCA :CAG                  
+SIMTX020.1:220:miR-13:20:-21.6:0.418078:116:C   UCAUCA  CUU       A: UCC      GC   AGCGUGG : AGG      CG   UCGCACC :C   UAAACC            A
+SIMTX006.1:220:miR-14:21:-20.9:0.613807:156: C      UCAUA   CA       G:  UCAGGU     CAC  CUUGGGA :  AGUCUA     GUG  GGACUCU :GU              CC       G
+SIMTX011.1:220:miR-14:21:-20.2:0.755403:25:   A     C          G:    GGGUC    CCUGAGG :    UCUAG    GGACUCU :GUAG     UGCC       G
+SIMTX018.1:220:miR-14:21:-24.9:0.096288:144:  C   UGC      CUUAA       G:   CAG   UCGCGG     CCUGGGG :   GUC   AGUGCC     GGACUCU :GUA   U                    G
+SIMTX024.1:220:miR-14:21:-20.7:0.654995:55:    C  CG    AA       U:     GA  GCGG  CCUGGGG :     CU  UGCC  GGACUCU :GUAGU  AG             G
+SIMTX011.1:220:miR-16:23:-25.6:0.098212:70:A       UGUAAUCC  A   AAGG        G: GACUGGA        UC GGU    CUCGUCUA : CUGGCUU        AG CCG    GAGUAGAU :C                 A               A
+SIMTX018.1:220:miR-16:23:-21.5:0.611124:180:A  UG C   ACAC    CUUGUAUCAGU       G: GG  U AAU    GGCU           UCAUCUG : CC  G UUA    CCGG           AGUAGAU :   UG C   GA                        A

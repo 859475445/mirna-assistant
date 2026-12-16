@@ -1,0 +1,7 @@
+sample,group,batch,file,stage,assay,layout,umi,adapter,encoding
+E1,E,B1,E1.fq,raw,smallRNA,SE,no,AGATCGGA,33
+E2,E,B1,E2.fq,raw,smallRNA,SE,no,AGATCGGA,33
+E3,E,B1,E3.fq,raw,smallRNA,SE,no,AGATCGGA,33
+T1,T,B1,T1.fq,raw,smallRNA,SE,no,AGATCGGA,33
+T2,T,B1,T2.fq,raw,smallRNA,SE,no,AGATCGGA,33
+T3,T,B1,T3.fq,raw,smallRNA,SE,no,AGATCGGA,33

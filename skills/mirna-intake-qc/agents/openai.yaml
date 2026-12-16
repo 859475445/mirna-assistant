@@ -1,0 +1,13 @@
+interface:
+  display_name: miRNA · 项目建档与测序质控
+  short_description: 先命名和定位项目，再识别合成测序交付物，审批清洗并复核质控报告
+  default_prompt: 请用 $mirna-intake-qc 从项目命名和定位开始，逐步引导我完成合成测序数据验收。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

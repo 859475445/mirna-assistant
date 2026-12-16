@@ -1,0 +1,56 @@
+<style>
+#library{border-top:4px solid #087975}#library input[type=search]{font-size:16px;min-width:185px;flex:1;padding:11px;border:1px solid #94aeb4;border-radius:8px}#library td{white-space:normal;overflow-wrap:anywhere}#library td:first-child{white-space:nowrap}#library td:last-child{min-width:115px}#library button{padding:7px 10px}#library .scroll{max-height:345px}#library th{position:sticky;top:0}#library h2{margin:0}#library .line{margin:10px 0}#library button.pin{color:#126c68;font-weight:bold}#library footer{color:#536a73;font-size:13px}#library summary{border:none;padding-left:0}#library details{position:static}#library pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<section id="library">
+<small>REFERENCE　/　官方词条快照</small><h2>KEGG 通路与 GO 本体</h2>
+<div id="tabs" class="line"></div>
+<div class="line"><input id="query" type="search" placeholder="搜英文名称、编号或中文索引，例如 AMPK、GO:0006629、胰岛素"><button id="clear">清除检索</button><button id="pinned">已选 0</button><button id="exportList">导出所选 TSV</button></div>
+<p id="report"></p>
+<div class="scroll"><table><thead><tr><th>编号 ↗</th><th>类别</th><th>官方英文名 · 中文辅助</th><th>项目关联</th><th>关注</th></tr></thead><tbody id="items"></tbody></table></div>
+<div class="line"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button><button id="apply" class="right on">在下方图谱查看所选示例</button></div>
+<p id="feedback" role="status"></p>
+<footer id="source"></footer>
+<details><summary>数据版本、范围和校验值</summary><pre id="trace"></pre></details>
+</section>
+<h2 id="example">项目图谱 · 模拟关联</h2>
+<!--SCRIPT-->
+<script>
+(()=>{
+const cat=__CAT__,data=cat.rows, labels={'*':'全部',KEGG:'KEGG · 人类',BP:'GO · 生物过程',MF:'GO · 分子功能',CC:'GO · 细胞组分'}, examples=new Map(T.map(t=>[t.id,t.name]))
+const zh={'胰岛素':'insulin','脂质':'lipid','代谢':'metabolic','糖酵解':'glycolysis','葡萄糖':'glucose','胆汁':'bile','脂肪酸':'fatty acid','炎症':'inflammatory','线粒体':'mitochondri','细胞核':'nucleus','蛋白质结合':'protein binding','胆固醇':'cholesterol','氧化应激':'oxidative stress','凋亡':'apoptotic','自噬':'autophagy','信号转导':'signal transduction','细胞质':'cytoplasm','糖尿病':'diabetes','肝脏':'liver','癌症':'cancer','免疫':'immune','胰岛素抵抗':'insulin resistance','胆汁酸':'bile acid','脂肪肝':'fatty liver'}
+let dbKey='*',pos=0,only=false,chosen=new Set(),size=20
+const make=(tag,t)=>{let e=document.createElement(tag);e.textContent=t;return e}
+for(let [k,v] of Object.entries(labels)){
+ let el=make('button',v+'  '+data.filter(r=>k=='*'||r[0]==k).length.toLocaleString('en-US'));el.dataset.db=k;el.onclick=()=>{dbKey=k;pos=0;only=false;show()};$('#tabs').append(el)
+}
+const link=(d,id)=>(d=='KEGG'?'https://www.kegg.jp/pathway/':'https://amigo.geneontology.org/amigo/term/')+id
+function show(){
+ let q=$('#query').value.trim().toLowerCase(),kw=zh[q]||q
+ let rows=data.filter(([d,id,name])=>only?chosen.has(id):(dbKey=='*'||dbKey==d)&&(!q||id.toLowerCase().includes(q)||name.toLowerCase().includes(kw)||(examples.get(id)||'').includes(q)))
+ rows.sort((a,b)=>Number(examples.has(b[1]))-Number(examples.has(a[1]))||a[1].localeCompare(b[1]))
+ let total=Math.ceil(rows.length/size);pos=Math.min(pos,Math.max(0,total-1))
+ $('#report').textContent=(only?'跨分类关注清单':'匹配 '+rows.length+' 条 · 有演示映射的词条优先')+(zh[q]&&!only?' · 中文辅助检索 '+kw:'')+'　编号可打开原库。未映射仅表示项目缺少关联。'
+ $('#items').replaceChildren();$('#library .scroll').scrollTop=0
+ for(let [d,id,name] of rows.slice(pos*size,pos*size+size)){
+ let tr=$('#items').insertRow(),a=make('a',id);a.href=link(d,id);a.target='_blank';a.rel='noopener';tr.insertCell().append(a)
+ tr.insertCell().textContent=d;tr.insertCell().textContent=name+(examples.has(id)?' · '+examples.get(id):'')
+ let b=make('button',chosen.has(id)?'✓ 已选':'+ 选取');b.className=chosen.has(id)?'pin':'';b.onclick=()=>{let sc=$('#library .scroll'),y=sc.scrollTop;chosen.has(id)?chosen.delete(id):chosen.add(id);show();sc.scrollTop=y}
+ tr.insertCell().textContent=examples.has(id)?'人工示例':'未映射';tr.insertCell().append(b)
+ }
+ $('#page').textContent=(total?pos+1:0)+' / '+total+' 页';$('#prev').disabled=!pos;$('#next').disabled=pos+1>=total
+ $('#pinned').textContent=(only?'返回目录 · ':'已选 ')+chosen.size;$('#exportList').disabled=!chosen.size;$('#apply').disabled=!chosen.size
+ document.querySelectorAll('#tabs button').forEach(b=>b.className=!only&&b.dataset.db==dbKey?'on':'')
+ $('#feedback').textContent=chosen.size?'选中 '+chosen.size+' 条，其中 '+[...chosen].filter(i=>examples.has(i)).length+' 条有模拟映射。未映射项保留在清单中，不添加虚构连线。':'中文为部分辅助索引。完整目录请用英文或标准编号检索。'
+}
+$('#prev').onclick=()=>{pos--;show()};$('#next').onclick=()=>{pos++;show()}
+$('#query').oninput=()=>{pos=0;only=false;show()};$('#clear').onclick=()=>{pos=0;only=false;dbKey='*';$('#query').value='';show()}
+$('#pinned').onclick=()=>{only=!only;pos=0;show()}
+$('#apply').onclick=()=>{
+ if(![...chosen].some(id=>examples.has(id))){$('#feedback').textContent='所选词条均无项目映射，图谱未改变。请先核对物种、基因 ID 和注释。';return}
+ $('#db').value='all';document.querySelectorAll('#te input').forEach(e=>e.checked=chosen.has(e.value));draw();$('#example').scrollIntoView()
+}
+$('#exportList').onclick=()=>save('\ufeff'+['source\tid\tname\tproject_mapping\tversion\turl',...data.filter(r=>chosen.has(r[1])).map(([d,id,name])=>[d,id,name,examples.has(id)?'SIMULATED':'unmapped',d=='KEGG'?cat.k:cat.go,link(d,id)].join('\t'))].join('\r\n'),'Selected-terms.tsv')
+$('#source').innerHTML='<a href="https://www.kegg.jp/kegg/rest/" target="_blank">KEGG PATHWAY</a> · hsa 人类 · 库更新 '+cat.k+'　/　<a href="https://geneontology.org/docs/download-ontology/" target="_blank">Gene Ontology Consortium</a> · GO Basic '+cat.go+' · 跨物种 · 剔除 '+cat.obsolete+' 个废弃项 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。仅提取名称与主编号，附本地分类与中文索引。供个人学术研究使用。'
+$('#trace').textContent=JSON.stringify({...cat,rows:undefined},null,2);show()
+})()
+</script>

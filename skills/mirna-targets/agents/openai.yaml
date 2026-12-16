@@ -1,0 +1,13 @@
+interface:
+  display_name: miRNA · 靶向预测与结果汇总
+  short_description: 选择成熟序列来源与目标转录本库，比较候选配对方法并导出位点证据表
+  default_prompt: 用 $mirna-targets 核对序列来源、靶库和预测方法，先预览合成分析计划。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

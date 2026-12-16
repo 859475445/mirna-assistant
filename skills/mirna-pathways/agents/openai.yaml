@@ -1,0 +1,13 @@
+interface:
+  display_name: miRNA · 通路与功能图谱
+  short_description: 按 miRNA、基因或功能词条查看模拟 KEGG、GO 富集和桑基图
+  default_prompt: 使用 $mirna-pathways 展示双方法支持的模拟靶基因及其通路，绘制桑基图。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

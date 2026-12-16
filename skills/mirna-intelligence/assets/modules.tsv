@@ -1,0 +1,121 @@
+file	module	status
+E1.fq	Basic Statistics	PASS
+E1.fq	Per base sequence quality	PASS
+E1.fq	Per sequence quality scores	PASS
+E1.fq	Per base sequence content	FAIL
+E1.fq	Per sequence GC content	FAIL
+E1.fq	Per base N content	PASS
+E1.fq	Sequence Length Distribution	WARN
+E1.fq	Sequence Duplication Levels	FAIL
+E1.fq	Overrepresented sequences	FAIL
+E1.fq	Adapter Content	PASS
+E1_clean.fq	Basic Statistics	PASS
+E1_clean.fq	Per base sequence quality	PASS
+E1_clean.fq	Per sequence quality scores	PASS
+E1_clean.fq	Per base sequence content	FAIL
+E1_clean.fq	Per sequence GC content	FAIL
+E1_clean.fq	Per base N content	PASS
+E1_clean.fq	Sequence Length Distribution	WARN
+E1_clean.fq	Sequence Duplication Levels	FAIL
+E1_clean.fq	Overrepresented sequences	FAIL
+E1_clean.fq	Adapter Content	PASS
+E2.fq	Basic Statistics	PASS
+E2.fq	Per base sequence quality	PASS
+E2.fq	Per sequence quality scores	PASS
+E2.fq	Per base sequence content	FAIL
+E2.fq	Per sequence GC content	FAIL
+E2.fq	Per base N content	PASS
+E2.fq	Sequence Length Distribution	WARN
+E2.fq	Sequence Duplication Levels	FAIL
+E2.fq	Overrepresented sequences	FAIL
+E2.fq	Adapter Content	PASS
+E2_clean.fq	Basic Statistics	PASS
+E2_clean.fq	Per base sequence quality	PASS
+E2_clean.fq	Per sequence quality scores	PASS
+E2_clean.fq	Per base sequence content	FAIL
+E2_clean.fq	Per sequence GC content	FAIL
+E2_clean.fq	Per base N content	PASS
+E2_clean.fq	Sequence Length Distribution	WARN
+E2_clean.fq	Sequence Duplication Levels	FAIL
+E2_clean.fq	Overrepresented sequences	FAIL
+E2_clean.fq	Adapter Content	PASS
+E3.fq	Basic Statistics	PASS
+E3.fq	Per base sequence quality	PASS
+E3.fq	Per sequence quality scores	PASS
+E3.fq	Per base sequence content	FAIL
+E3.fq	Per sequence GC content	FAIL
+E3.fq	Per base N content	PASS
+E3.fq	Sequence Length Distribution	WARN
+E3.fq	Sequence Duplication Levels	FAIL
+E3.fq	Overrepresented sequences	FAIL
+E3.fq	Adapter Content	PASS
+E3_clean.fq	Basic Statistics	PASS
+E3_clean.fq	Per base sequence quality	PASS
+E3_clean.fq	Per sequence quality scores	PASS
+E3_clean.fq	Per base sequence content	FAIL
+E3_clean.fq	Per sequence GC content	FAIL
+E3_clean.fq	Per base N content	PASS
+E3_clean.fq	Sequence Length Distribution	WARN
+E3_clean.fq	Sequence Duplication Levels	FAIL
+E3_clean.fq	Overrepresented sequences	FAIL
+E3_clean.fq	Adapter Content	PASS
+T1.fq	Basic Statistics	PASS
+T1.fq	Per base sequence quality	PASS
+T1.fq	Per sequence quality scores	PASS
+T1.fq	Per base sequence content	FAIL
+T1.fq	Per sequence GC content	FAIL
+T1.fq	Per base N content	PASS
+T1.fq	Sequence Length Distribution	WARN
+T1.fq	Sequence Duplication Levels	FAIL
+T1.fq	Overrepresented sequences	FAIL
+T1.fq	Adapter Content	PASS
+T1_clean.fq	Basic Statistics	PASS
+T1_clean.fq	Per base sequence quality	PASS
+T1_clean.fq	Per sequence quality scores	PASS
+T1_clean.fq	Per base sequence content	FAIL
+T1_clean.fq	Per sequence GC content	FAIL
+T1_clean.fq	Per base N content	PASS
+T1_clean.fq	Sequence Length Distribution	WARN
+T1_clean.fq	Sequence Duplication Levels	FAIL
+T1_clean.fq	Overrepresented sequences	FAIL
+T1_clean.fq	Adapter Content	PASS
+T2.fq	Basic Statistics	PASS
+T2.fq	Per base sequence quality	PASS
+T2.fq	Per sequence quality scores	PASS
+T2.fq	Per base sequence content	FAIL
+T2.fq	Per sequence GC content	FAIL
+T2.fq	Per base N content	PASS
+T2.fq	Sequence Length Distribution	WARN
+T2.fq	Sequence Duplication Levels	FAIL
+T2.fq	Overrepresented sequences	FAIL
+T2.fq	Adapter Content	PASS
+T2_clean.fq	Basic Statistics	PASS
+T2_clean.fq	Per base sequence quality	PASS
+T2_clean.fq	Per sequence quality scores	PASS
+T2_clean.fq	Per base sequence content	FAIL
+T2_clean.fq	Per sequence GC content	FAIL
+T2_clean.fq	Per base N content	PASS
+T2_clean.fq	Sequence Length Distribution	WARN
+T2_clean.fq	Sequence Duplication Levels	FAIL
+T2_clean.fq	Overrepresented sequences	FAIL
+T2_clean.fq	Adapter Content	PASS
+T3.fq	Basic Statistics	PASS
+T3.fq	Per base sequence quality	PASS
+T3.fq	Per sequence quality scores	PASS
+T3.fq	Per base sequence content	FAIL
+T3.fq	Per sequence GC content	FAIL
+T3.fq	Per base N content	PASS
+T3.fq	Sequence Length Distribution	WARN
+T3.fq	Sequence Duplication Levels	FAIL
+T3.fq	Overrepresented sequences	FAIL
+T3.fq	Adapter Content	PASS
+T3_clean.fq	Basic Statistics	PASS
+T3_clean.fq	Per base sequence quality	PASS
+T3_clean.fq	Per sequence quality scores	PASS
+T3_clean.fq	Per base sequence content	FAIL
+T3_clean.fq	Per sequence GC content	FAIL
+T3_clean.fq	Per base N content	PASS
+T3_clean.fq	Sequence Length Distribution	WARN
+T3_clean.fq	Sequence Duplication Levels	FAIL
+T3_clean.fq	Overrepresented sequences	FAIL
+T3_clean.fq	Adapter Content	PASS

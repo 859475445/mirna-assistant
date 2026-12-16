@@ -1,0 +1,7 @@
+id,library,hits,fold,padj
+Lipid metabolism,KEGG,14,3.7,0.002
+Signal relay,KEGG,11,2.1,0.032
+Transport,KEGG,5,1.5,0.19
+Binding,GO,16,2.6,0.007
+Stress response,GO,10,4.1,0.009
+Cell cycle,GO,4,1.1,0.32

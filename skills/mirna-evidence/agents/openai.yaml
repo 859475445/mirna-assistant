@@ -1,0 +1,13 @@
+interface:
+  display_name: miRNA · 研究主题与证据报告
+  short_description: 先记录主题偏好，完成全量分析后再匹配功能词条、核对文献并交付报告
+  default_prompt: 使用 $mirna-evidence 按已确认主题梳理完整的 GO 和 KEGG 结果，给出证据及研究方向。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
